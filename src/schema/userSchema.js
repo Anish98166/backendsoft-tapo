@@ -98,6 +98,11 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    invoiceNumber: {
+      type: String,
+      unique: true,
+      required: true,
+    },
   },
   { timestamps: true }
 );

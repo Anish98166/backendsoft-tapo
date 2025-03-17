@@ -6,9 +6,9 @@ import paymentRouter from "./src/router/paymentRouter.js";
 import loginRouter from "./src/router/loginRouter.js";
 import "dotenv/config";
 import { config } from "dotenv";
+import referenceRouter from "./src/router/referenceRouter.js";
 
 config();
-// make express application
 const myApp = express();
 const port = 3000;
 
@@ -20,9 +20,20 @@ const allowedOrigins = [
 
 myApp.use(
   cors({
-    origin: allowedOrigins,
+    origin: function (origin, callback) {
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.indexOf(origin) === -1) {
+        const msg = `CORS policy denies ${origin}`;
+        return callback(new Error(msg), false);
+      }
+      return callback(null, true);
+    },
     methods: ["GET", "POST", "OPTIONS"],
-    allowedHeaders: ["Content-Type"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
+    exposedHeaders: ["Content-Length", "Authorization"],
+    preflightContinue: false,
+    optionsSuccessStatus: 204,
   })
 );
 myApp.options("*", cors());
@@ -34,6 +45,7 @@ connectDB();
 myApp.use("/user", userRouter);
 myApp.use("/payment", paymentRouter);
 myApp.use("/api", loginRouter);
+myApp.use("/ref", referenceRouter);
 
 myApp.listen(port, () => {
   console.log(`express is running at port ${port}`);

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { login, register, verifyEmail } from "../controller/loginController.js";
-import isAuthenticated from "../middleware/isAuthenticated.js";
+
 import isAuthorization from "../middleware/isAuthorization.js";
 
 const loginRouter = Router();
